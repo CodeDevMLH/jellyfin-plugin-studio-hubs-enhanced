@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <JellyfinVersion>10.11.0</JellyfinVersion>
+    <TargetFramework Condition="$(JellyfinVersion.StartsWith('10.11')) Or $(JellyfinVersion.StartsWith('12.'))">net9.0</TargetFramework>
+    <RootNamespace>Jellyfin.Plugin.StudioHubsEnhanced</RootNamespace>
+    <Nullable>enable</Nullable>
+    <Title>Jellyfin Studio Hubs Enhanced Plugin</Title>
+    <Authors>CodeDevMLH</Authors>
+    <Version>1.0.0.28</Version>
+    <RepositoryUrl>https://github.com/CodeDevMLH/jellyfin-plugin-StudioHubsEnhanced</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="$(JellyfinVersion)" />
+    <PackageReference Include="Jellyfin.Model" Version="$(JellyfinVersion)" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Configuration\configPage.html" />
+    <EmbeddedResource Include="Configuration\configPage.html" />
+    <None Remove="Web\**" />
+    <EmbeddedResource Include="Web\**\*" />
+
+    <None Include="..\README.md" />
+    <None Include="..\logo.png" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+</Project>

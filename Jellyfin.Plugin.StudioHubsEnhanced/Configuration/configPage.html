@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Studio Hubs Enhanced Configuration</title>
+</head>
+
+<body>
+  <div id="StudioHubsEnhancedConfigurationPage" data-role="page" class="page type-interior pluginConfigurationPage"
+    data-require="emby-input,emby-button,emby-select,emby-checkbox">
+    <style>
+      /* Page & Content Layout */
+      #StudioHubsEnhancedConfigurationPage {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage form {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage [data-role="content"] {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .content-primary {
+        max-width: 1600px !important;
+        margin: 0 !important;
+        padding: 2em 2em 120px 2em !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+      }
+
+      @media (min-width: 900px) {
+        #StudioHubsEnhancedConfigurationPage .content-primary {
+          max-width: min(1600px, calc(100vw - 260px)) !important;
+        }
+      }
+
+      /* Title styling */
+      #StudioHubsEnhancedConfigurationPage .sectionTitle {
+        font-size: 2rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em !important;
+        color: #ffffff !important;
+        margin: 0 !important;
+        border-left: none !important;
+        padding-left: 0 !important;
+        line-height: 1.1 !important;
+      }
+
+      /* Tab Navigation Pills */
+      #StudioHubsEnhancedConfigurationPage .tabs-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6em;
+        margin-bottom: 2em;
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .jellyfin-tab-button {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        color: #888888 !important;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out !important;
+        padding: 0.6em 1.2em !important;
+        border-radius: 6px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.6em !important;
+        font-weight: 500 !important;
+        font-size: 0.95rem !important;
+        box-shadow: none !important;
+        outline: none !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .jellyfin-tab-button svg {
+        opacity: 0.6;
+        transition: opacity 0.2s ease-in-out;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .jellyfin-tab-button:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .jellyfin-tab-button:hover svg {
+        opacity: 1;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .jellyfin-tab-button.active {
+        background: #00a4dc !important;
+        color: #ffffff !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .jellyfin-tab-button.active svg {
+        opacity: 1;
+      }
+
+      /* Config Card styling */
+      #StudioHubsEnhancedConfigurationPage .config-card {
+        background: rgba(20, 20, 20, 0.45) !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        border-radius: 12px !important;
+        padding: 1.4em !important;
+        margin-bottom: 1.2em !important;
+        box-shadow: none !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        width: 100%;
+        box-sizing: border-box;
+        display: inline-block;
+        break-inside: avoid;
+        height: auto !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .config-card-title {
+        font-size: 1.15rem !important;
+        font-weight: 600 !important;
+        color: #ffffff !important;
+        margin-top: 0 !important;
+        margin-bottom: 1em !important;
+        padding-bottom: 0.5em !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.6em !important;
+      }
+
+      /* Compact inner elements: remove trailing bottom margins inside cards */
+      #StudioHubsEnhancedConfigurationPage .config-card> :last-child,
+      #StudioHubsEnhancedConfigurationPage .config-card .inputContainer:last-child,
+      #StudioHubsEnhancedConfigurationPage .config-card .selectContainer:last-child,
+      #StudioHubsEnhancedConfigurationPage .config-card .checkboxContainer:last-child,
+      #StudioHubsEnhancedConfigurationPage .config-card .fieldDescription:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      /* TAB 1: General & Placement Grid */
+      #StudioHubsEnhancedConfigurationPage .general-cards-grid {
+        display: block;
+        column-count: 1;
+        column-gap: 1.2em;
+      }
+
+      @media (min-width: 900px) {
+        #StudioHubsEnhancedConfigurationPage .general-cards-grid {
+          column-count: 2;
+        }
+      }
+
+      /* TAB 2: Designs & Themes (Full Width) */
+      .fullwidth-cards-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2em;
+        width: 100%;
+      }
+
+      /* Highlighting parent settings with wrapping card */
+      #StudioHubsEnhancedConfigurationPage .highlight-setting-card {
+        background: rgba(0, 164, 220, 0.08) !important;
+        border-left: 4px solid #00a4dc !important;
+        margin-left: -1.4em !important;
+        margin-right: -1.4em !important;
+        padding: 0.8em 1.4em 0.8em calc(1.4em - 4px) !important;
+        margin-bottom: 1.2em !important;
+        border-top: none !important;
+        border-right: none !important;
+        border-bottom: none !important;
+        border-radius: 0 !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .highlight-setting-label {
+        font-weight: 600 !important;
+        color: #ffffff !important;
+      }
+
+      /* Inputs & Selection Elements Styling */
+      #StudioHubsEnhancedConfigurationPage input.emby-input,
+      #StudioHubsEnhancedConfigurationPage input[is="emby-input"],
+      #StudioHubsEnhancedConfigurationPage select.emby-select,
+      #StudioHubsEnhancedConfigurationPage select[is="emby-select"],
+      #StudioHubsEnhancedConfigurationPage input[type="number"],
+      #StudioHubsEnhancedConfigurationPage input[type="text"],
+      #StudioHubsEnhancedConfigurationPage select {
+        background-color: rgba(20, 20, 20, 0.75) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 8px !important;
+        color: #e0e0e0 !important;
+        padding: 0.7em 0.9em !important;
+        transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s !important;
+        outline: none !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      #StudioHubsEnhancedConfigurationPage select option {
+        background-color: #202020 !important;
+        color: #ffffff !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage select option:checked {
+        background-color: #444444 !important;
+        color: #ffffff !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage input.emby-input:focus,
+      #StudioHubsEnhancedConfigurationPage input[is="emby-input"]:focus,
+      #StudioHubsEnhancedConfigurationPage select.emby-select:focus,
+      #StudioHubsEnhancedConfigurationPage select[is="emby-select"]:focus,
+      #StudioHubsEnhancedConfigurationPage input[type="number"]:focus,
+      #StudioHubsEnhancedConfigurationPage input[type="text"]:focus,
+      #StudioHubsEnhancedConfigurationPage select:focus {
+        border-color: #00a4dc !important;
+        box-shadow: 0 0 0 3px rgba(0, 164, 220, 0.2) !important;
+        background-color: rgba(30, 30, 30, 0.9) !important;
+      }
+
+      /* Checkbox positioning and styling */
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer input[type="checkbox"],
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer input[is="emby-checkbox"],
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer input {
+        opacity: 0 !important;
+        position: absolute !important;
+        width: 0px !important;
+        height: 0px !important;
+        margin: 0px !important;
+        padding: 0px !important;
+        border: none !important;
+        pointer-events: none !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer label,
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer .emby-checkbox-label {
+        position: relative !important;
+        padding-left: 35px !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        min-height: 22px !important;
+        margin-bottom: 0px !important;
+        padding-bottom: 0px !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer .checkboxOutline {
+        position: absolute !important;
+        left: 0 !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        margin: 0 !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer span {
+        font-weight: 500;
+        color: #e5e5e5;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer .fieldDescription,
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer-withDescription .fieldDescription,
+      #StudioHubsEnhancedConfigurationPage .highlight-setting-card .checkboxContainer .fieldDescription,
+      #StudioHubsEnhancedConfigurationPage .highlight-setting-card .checkboxContainer-withDescription .fieldDescription {
+        margin-left: 35px !important;
+        margin-top: 1px !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .inputContainer,
+      #StudioHubsEnhancedConfigurationPage .selectContainer {
+        margin-top: 1.2em !important;
+        margin-bottom: 1.2em !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .checkboxContainer {
+        margin-top: 1.2em !important;
+        margin-bottom: 0 !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .highlight-setting-card .checkboxContainer {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* BUTTONS */
+      #StudioHubsEnhancedConfigurationPage #btnAddStudio,
+      #StudioHubsEnhancedConfigurationPage #btnAddStudioBottom,
+      #StudioHubsEnhancedConfigurationPage #btnSaveEditStudio {
+        background: #00a4dc !important;
+        color: #ffffff !important;
+        border: none !important;
+        font-weight: 500 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        transition: all 0.2s ease !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4em !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage #btnAddStudio:hover,
+      #StudioHubsEnhancedConfigurationPage #btnAddStudioBottom:hover,
+      #StudioHubsEnhancedConfigurationPage #btnSaveEditStudio:hover {
+        background: #0085b2 !important;
+        filter: brightness(1.15) !important;
+        box-shadow: none !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage #btnCancelEditStudio,
+      #StudioHubsEnhancedConfigurationPage #btnSaveEditStudio {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 1.25em !important;
+        font-size: 0.88em !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Fix alignment & button height in Add/Edit Studio media rows */
+      #StudioHubsEnhancedConfigurationPage .media-input-row {
+        display: flex !important;
+        gap: 0.6em !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 0.4em 0 0 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .media-input-row input.media-path-input {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+        height: 36px !important;
+        font-size: 0.9em !important;
+        box-sizing: border-box !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .upload-action-btn {
+        margin: 0 !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 1em !important;
+        font-size: 0.88em !important;
+        line-height: 1 !important;
+        box-sizing: border-box !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .studio-media-dropzone {
+        width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      /* keep original rule target closed */
+      #StudioHubsEnhancedConfigurationPage ._sh_noop {
+        background: #0085b2 !important;
+        filter: brightness(1.15) !important;
+        box-shadow: none !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage #btnResetStudios,
+      #StudioHubsEnhancedConfigurationPage #btnCancelEditStudio,
+      #StudioHubsEnhancedConfigurationPage #btnUploadLogo,
+      #StudioHubsEnhancedConfigurationPage #btnUploadVideo {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        font-weight: 500 !important;
+        border-radius: 6px !important;
+        transition: all 0.2s ease !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4em !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage #btnResetStudios:hover,
+      #StudioHubsEnhancedConfigurationPage #btnCancelEditStudio:hover,
+      #StudioHubsEnhancedConfigurationPage #btnUploadLogo:hover,
+      #StudioHubsEnhancedConfigurationPage #btnUploadVideo:hover {
+        background: rgba(255, 255, 255, 0.16) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.25) !important;
+      }
+
+      /* STICKY FOOTER */
+      #StudioHubsEnhancedConfigurationPage .form-actions-sticky {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: var(--sh-footer-left, 0px) !important;
+        right: 0 !important;
+        background: rgba(20, 20, 20, 0.95) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        padding: 1.2em 2em !important;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5) !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        z-index: 999;
+      }
+
+      @media (max-width: 899px) {
+        #StudioHubsEnhancedConfigurationPage .form-actions-sticky {
+          padding: 0.8em 1em !important;
+        }
+
+        #StudioHubsEnhancedConfigurationPage .sticky-footer-content {
+          flex-direction: column !important;
+          align-items: center !important;
+          gap: 0.8em !important;
+          justify-content: center !important;
+        }
+
+        #StudioHubsEnhancedConfigurationPage .refresh-notice-icon {
+          flex-direction: row-reverse !important;
+          justify-content: center !important;
+          width: 100% !important;
+          gap: 0.5em !important;
+        }
+
+        #StudioHubsEnhancedConfigurationPage .sticky-buttons {
+          width: 100% !important;
+          display: flex !important;
+          gap: 0.8em !important;
+        }
+
+        #StudioHubsEnhancedConfigurationPage .sticky-buttons button {
+          flex: 1 1 50% !important;
+          width: 50% !important;
+        }
+      }
+
+      #StudioHubsEnhancedConfigurationPage .sticky-footer-content {
+        width: 100%;
+        max-width: min(1700px, calc(100vw - 100px)) !important;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end !important;
+        flex-wrap: wrap;
+        gap: 2em !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .refresh-notice-icon {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        color: #ff9800;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .refresh-notice-icon i {
+        font-size: 1.2rem;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .sticky-buttons {
+        display: flex;
+        gap: 1em;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .sticky-buttons button {
+        margin: 0 !important;
+        min-width: 120px;
+        border-radius: 6px !important;
+        font-weight: 500 !important;
+        box-shadow: none !important;
+        transition: all 0.2s !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .sticky-buttons button.button-submit:hover {
+        filter: brightness(1.15) !important;
+      }
+
+      #StudioHubsEnhancedConfigurationPage .sticky-buttons button.button-submit,
+      #StudioHubsEnhancedConfigurationPage .sticky-buttons button.button-submit span {
+        color: #ffffff !important;
+      }
+
+      /* Theme Selector Grid */
+      .themes-selector-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .theme-option {
+        cursor: pointer;
+        position: relative;
+        display: block;
+      }
+
+      .theme-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .theme-card-preview {
+        border-radius: 10px;
+        padding: 16px;
+        height: 100px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 2px solid transparent;
+        transition: all 0.25s ease;
+      }
+
+      .theme-option input[type="radio"]:checked+.theme-card-preview {
+        border-color: #00a4dc;
+        box-shadow: 0 0 16px rgba(0, 164, 220, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .preview-badge {
+        font-weight: 700;
+        font-size: 1em;
+      }
+
+      .preview-desc {
+        font-size: 0.75em;
+        opacity: 0.8;
+      }
+
+      .theme-disney-plus-preview {
+        background: linear-gradient(180deg, #1e2330 0%, #12151f 100%);
+        color: #fff;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .theme-cinematic-preview {
+        background: #0d0f17;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .theme-pill-preview {
+        background: #1a1e2a;
+        color: #fff;
+        border-radius: 9999px;
+        height: 80px;
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .theme-neon-preview {
+        background: #090b12;
+        color: #00f2fe;
+        border: 1.5px solid #00f2fe;
+      }
+
+      .theme-jellyfin-dark-preview {
+        background: #1c1c1c;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .theme-jellyfin-light-preview {
+        background: #ffffff;
+        color: #1a1a1a;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+
+      /* Studios Manager List */
+      .studios-manager-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: none !important;
+        overflow: visible !important;
+        margin-top: 1em;
+      }
+
+      .studio-manager-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        transition: background 0.2s, transform 0.2s, border-color 0.2s;
+        cursor: grab;
+        user-select: none;
+      }
+
+      .studio-manager-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .studio-manager-item.is-dragging {
+        opacity: 0.4;
+        background: rgba(0, 164, 220, 0.15);
+      }
+
+      .studio-manager-cb {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+        min-height: 22px !important;
+        cursor: pointer !important;
+        accent-color: #00a4dc !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+        border-radius: 4px !important;
+      }
+
+      .studio-header-btn {
+        padding: 0.45em 0.9em !important;
+        font-size: 0.88em !important;
+        font-weight: 500 !important;
+        border-radius: 6px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.4em !important;
+        margin: 0 !important;
+        height: auto !important;
+      }
+
+      .studio-manager-handle {
+        cursor: grab;
+        color: rgba(255, 255, 255, 0.4);
+        display: flex;
+        align-items: center;
+      }
+
+      .studio-manager-thumb-wrap {
+        position: relative;
+        cursor: pointer;
+        width: 52px;
+        height: 32px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .studio-manager-thumb-wrap:hover {
+        border-color: #00a4dc;
+      }
+
+      .studio-manager-thumb {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 2px;
+        box-sizing: border-box;
+      }
+
+      .studio-manager-name {
+        flex: 1;
+        font-weight: 600;
+        font-size: 0.95em;
+        color: #fff;
+      }
+
+      .studio-manager-badge {
+        font-size: 0.75em;
+        padding: 3px 10px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-trailer-preview {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        padding: 4px 10px !important;
+        font-size: 0.85em !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+      }
+
+      .btn-trailer-preview:hover {
+        background: #0085b2 !important;
+        border-color: #0085b2 !important;
+        color: #fff !important;
+      }
+
+      .btn-action-edit {
+        background: rgba(0, 164, 220, 0.12) !important;
+        border: 1px solid rgba(0, 164, 220, 0.3) !important;
+        color: #00a4dc !important;
+        border-radius: 6px !important;
+        padding: 4px 8px !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+      }
+
+      .btn-action-edit:hover {
+        background: #0085b2 !important;
+        border-color: #0085b2 !important;
+        color: #ffffff !important;
+      }
+
+      .btn-action-delete {
+        background: rgba(244, 67, 54, 0.1) !important;
+        border: 1px solid rgba(244, 67, 54, 0.25) !important;
+        color: #ff5252 !important;
+        border-radius: 6px !important;
+        padding: 4px 8px !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+      }
+
+      .btn-action-delete:hover {
+        background: #f44336 !important;
+        color: #ffffff !important;
+      }
+
+      .btn-action-move {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        padding: 4px 6px !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .btn-action-move:hover:not(:disabled) {
+        background: #0085b2 !important;
+        border-color: #0085b2 !important;
+        color: #ffffff !important;
+      }
+
+      .btn-action-move:disabled {
+        opacity: 0.25 !important;
+        cursor: not-allowed !important;
+        pointer-events: none !important;
+      }
+
+      /* Modal Dialog Styling */
+      .studio-admin-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .studio-admin-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(8px);
+      }
+
+      .studio-admin-modal-dialog {
+        position: relative;
+        width: 90%;
+        max-width: 830px;
+        background: #1c1c1c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+        display: flex;
+        flex-direction: column;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .studio-admin-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 22px;
+        background: #242424;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .studio-admin-modal-close {
+        background: transparent;
+        border: none;
+        color: #a0a0a0;
+        cursor: pointer;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s ease;
+      }
+
+      .studio-admin-modal-close:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+      }
+
+      .studio-admin-modal-body {
+        padding: 22px;
+        max-height: 72vh;
+        overflow-y: auto;
+      }
+
+      .studio-admin-modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 14px 22px;
+        background: #242424;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .studio-btn-cancel {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        padding: 0.6em 1.4em !important;
+        font-weight: 500 !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+      }
+
+      .studio-btn-cancel:hover {
+        background: rgba(255, 255, 255, 0.16) !important;
+        color: #ffffff !important;
+      }
+
+      .studio-btn-danger {
+        background: #e53935 !important;
+        border: 1px solid transparent !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        padding: 0.6em 1.4em !important;
+        font-weight: 500 !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+      }
+
+      .studio-btn-danger:hover {
+        background: #d32f2f !important;
+        box-shadow: 0 0 12px rgba(229, 57, 53, 0.4) !important;
+      }
+
+      /* Modal Media Upload Grid & Dropzones */
+      .modal-media-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.4em;
+        margin-top: 1.2em;
+      }
+
+      @media (min-width: 650px) {
+        .modal-media-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .modal-media-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4em;
+      }
+
+      .studio-media-dropzone {
+        position: relative;
+        height: 140px;
+        border: 2px dashed rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.35);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        padding: 12px;
+        box-sizing: border-box;
+        transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+        overflow: hidden;
+      }
+
+      .studio-media-dropzone:hover,
+      .studio-media-dropzone.is-dragover {
+        border-color: #00a4dc !important;
+        background: rgba(0, 164, 220, 0.08) !important;
+        box-shadow: 0 4px 16px rgba(0, 164, 220, 0.15) !important;
+      }
+
+      .studio-media-dropzone .dropzone-prompt {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .studio-media-dropzone .dropzone-prompt i {
+        font-size: 34px;
+        color: rgba(255, 255, 255, 0.45);
+        margin-bottom: 6px;
+        transition: transform 0.2s, color 0.2s;
+      }
+
+      .studio-media-dropzone:hover .dropzone-prompt i,
+      .studio-media-dropzone.is-dragover .dropzone-prompt i {
+        transform: translateY(-2px);
+        color: #00a4dc;
+      }
+
+      .studio-media-dropzone .dropzone-title {
+        font-size: 0.88em;
+        font-weight: 500;
+        color: #ffffff;
+      }
+
+      .studio-media-dropzone .dropzone-subtitle {
+        font-size: 0.74em;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 3px;
+      }
+
+      .studio-media-dropzone .media-preview-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(14, 16, 22, 0.75);
+        padding: 12px;
+        box-sizing: border-box;
+      }
+
+      .studio-media-dropzone .media-preview-container img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+      }
+
+      .studio-media-dropzone .media-preview-container video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .studio-media-dropzone .dropzone-actions {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: flex;
+        gap: 6px;
+        z-index: 5;
+      }
+
+      .studio-media-dropzone .dropzone-action-btn {
+        background: rgba(0, 0, 0, 0.75) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        width: 32px !important;
+        height: 32px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer;
+        transition: all 0.2s ease !important;
+      }
+
+      .studio-media-dropzone .dropzone-action-btn:hover {
+        background: #00a4dc !important;
+        border-color: #00a4dc !important;
+      }
+
+      .studio-media-dropzone .dropzone-action-btn.btn-clear-media:hover {
+        background: #e53935 !important;
+        border-color: #e53935 !important;
+      }
+
+      .studio-media-dropzone .dropzone-action-btn i {
+        font-size: 17px;
+      }
+
+      .dropzone-overlay-hint {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.72em;
+        padding: 3px 8px;
+        border-radius: 4px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+        white-space: nowrap;
+        z-index: 4;
+      }
+
+      .studio-media-dropzone:hover .dropzone-overlay-hint {
+        opacity: 1;
+      }
+
+      .media-input-row {
+        display: flex;
+        gap: 0.6em;
+        align-items: center;
+        width: 100%;
+        margin-top: 0.4em;
+      }
+
+      .media-path-input {
+        flex: 1 !important;
+        margin: 0 !important;
+        height: 38px !important;
+        font-size: 0.9em !important;
+      }
+
+      .upload-action-btn {
+        margin: 0 !important;
+        height: 38px !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.4em !important;
+        padding: 0 1em !important;
+        font-size: 0.88em !important;
+      }
+
+      /* Media Lightbox Dialog */
+      #mediaLightboxModal {
+        z-index: 100001 !important;
+      }
+
+      .studio-lightbox-dialog {
+        position: relative;
+        width: 90%;
+        max-width: 800px;
+        background: #1c1c1c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95);
+        display: flex;
+        flex-direction: column;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .studio-lightbox-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        background: #242424;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .studio-lightbox-body {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 240px;
+        max-height: 75vh;
+        background: #121212;
+      }
+
+      #lightboxImage {
+        max-width: 100%;
+        max-height: 60vh;
+        object-fit: contain;
+      }
+
+      #lightboxVideo {
+        width: 100%;
+        max-height: 60vh;
+        border-radius: 8px;
+        outline: none;
+      }
+    </style>
+
+    <div data-role="content">
+      <div class="content-primary">
+        <!-- Header -->
+        <div class="sectionTitleContainer"
+          style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1em; margin-bottom: 1.5em; margin-top: 1em;">
+          <div style="display: flex; align-items: center; gap: 1em;">
+            <img src="../StudioHubsEnhanced/Resources/assets/logo.png"
+              style="height: 40px; vertical-align: middle; flex-shrink: 0;" draggable="false" />
+            <div>
+              <h2 class="sectionTitle">Studio Hubs Enhanced</h2>
+              <div style="color: #aaa; font-size: 0.85em; margin-top: 2px;">Studio Hubs on the Home Screen with hover
+                video previews, custom studios, and card designs.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap;">
+            <a is="emby-linkbutton" class="raised raised-mini emby-button"
+              style="margin: 0; padding: 0.6em 1em; border-radius: 6px;" target="_blank"
+              href="https://github.com/CodeDevMLH/jellyfin-plugin-StudioHubsEnhanced">
+              <i class="md-icon button-icon button-icon-left secondaryText"></i>
+              <span>${Help}</span>
+            </a>
+          </div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.08); margin: 1.5em 0;">
+
+        <!-- MARK: TABS
+         -->
+        <div class="tabs-container">
+          <button type="button" class="jellyfin-tab-button active" onclick="showStudioTab('tab-general', this)">
+            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+              <path
+                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+            </svg>
+            <span>General &amp; Placement</span>
+          </button>
+          <button type="button" class="jellyfin-tab-button" onclick="showStudioTab('tab-designs', this)">
+            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+              <path
+                d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.28 19.64 10.59 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" />
+            </svg>
+            <span>Card Designs &amp; Themes</span>
+          </button>
+          <button type="button" class="jellyfin-tab-button" onclick="showStudioTab('tab-studios', this)">
+            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+              <path
+                d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z" />
+            </svg>
+            <span>Studio Management</span>
+          </button>
+        </div>
+
+        <form id="StudioHubsEnhancedConfigForm">
+
+          <!-- MARK: TAB 1:
+           GENERAL & PLACEMENT (2-column desktop grid)
+           -->
+          <div id="tab-general" class="studio-tab-content">
+            <div class="general-cards-grid">
+
+              <!-- Status & Placement Card -->
+              <div class="config-card" id="plugin-state-card">
+                <div class="config-card-title">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                  </svg>
+                  <span>Plugin Status &amp; Placement</span>
+                </div>
+                <div class="highlight-setting-card">
+                  <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                      <input is="emby-checkbox" type="checkbox" id="IsEnabled" name="IsEnabled" />
+                      <span class="highlight-setting-label">Enable Studio Hubs Enhanced Plugin</span>
+                    </label>
+                    <div class="fieldDescription">Enable or disable the Studio Hubs row on the home screen.</div>
+                  </div>
+                </div>
+
+                <div class="selectContainer">
+                  <label class="selectLabel" for="Placement">Insert Position</label>
+                  <select is="emby-select" id="Placement" name="Placement" class="emby-select-withcolor">
+                    <option value="BelowContinueWatching">Below "Continue Watching" (Recommended / Standard)</option>
+                    <option value="AboveContinueWatching">Above "Continue Watching"</option>
+                    <option value="BelowNextUp">Below "Next Up"</option>
+                    <option value="AboveNextUp">Above "Next Up"</option>
+                    <option value="BelowMyMedia">Below Libraries ("My Media")</option>
+                    <option value="Top">Top of Home Screen (Above Everything)</option>
+                    <option value="BelowRecentlyAdded">Below "Recently Added"</option>
+                    <option value="Bottom">Bottom of Home Screen</option>
+                    <option value="Custom">Custom CSS Selector / Keywords</option>
+                  </select>
+                  <div class="fieldDescription">Language-agnostic placement: automatically works across all Jellyfin
+                    languages.</div>
+                </div>
+
+                <div id="customPlacementGroup" style="display: none; margin-top: 1em;">
+                  <div class="inputContainer">
+                    <label class="inputLabel" for="CustomPlacementSelector">Custom CSS Selector (optional)</label>
+                    <input is="emby-input" type="text" id="CustomPlacementSelector" name="CustomPlacementSelector"
+                      placeholder="#homeTab .verticalSection:nth-child(2)" />
+                    <div class="fieldDescription">Target element where Studio Hubs will be inserted next to.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section Title Card -->
+              <div class="config-card">
+                <div class="config-card-title">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" />
+                  </svg>
+                  <span>Section Heading &amp; Language</span>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription" style="margin-top: 0.8em;">
+                  <label>
+                    <input is="emby-checkbox" type="checkbox" id="HideSectionTitle" name="HideSectionTitle" />
+                    <span>Hide section title</span>
+                  </label>
+                  <div class="fieldDescription">
+                    Completely hides the title heading above the studio hubs row on the home screen.
+                  </div>
+                </div>
+                <div class="inputContainer" id="customSectionTitleGroup" style="margin-top: 1em;">
+                  <label class="inputLabel" for="SectionTitle">Custom Section Title</label>
+                  <input is="emby-input" type="text" id="SectionTitle" name="SectionTitle"
+                    placeholder="Leave empty for auto-localized title" />
+                  <div class="fieldDescription">
+                    If left empty, the heading automatically translates into predefined languages (EN, DE, ES, FR, IT,
+                    NL, PT, PL, DA, SV, NO, FI, CS, SK, HU, TR, RO) with fallback to English.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hover & Video Playback Card -->
+              <div class="config-card">
+                <div class="config-card-title">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z" />
+                  </svg>
+                  <span>Hover Video &amp; Preload</span>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                  <label>
+                    <input is="emby-checkbox" type="checkbox" id="HoverVideo" name="HoverVideo" />
+                    <span>Play intro trailer on card hover</span>
+                  </label>
+                  <div class="fieldDescription">
+                    Plays the studio preview trailer video when hovering over a card. When disabled, the card remains
+                    static and always displays only the studio image/logo.
+                  </div>
+                </div>
+
+                <div id="hoverVideoDependentOptions">
+                  <div class="checkboxContainer checkboxContainer-withDescription" style="margin-top: 0.8em;">
+                    <label>
+                      <input is="emby-checkbox" type="checkbox" id="MuteHoverVideo" name="MuteHoverVideo" />
+                      <span>Mute trailer audio</span>
+                    </label>
+                    <div class="fieldDescription">Mutes hover video audio for silent browsing, if video has audio.</div>
+                  </div>
+
+                  <div class="inputContainer" style="margin-top: 1.2em;">
+                    <label class="inputLabel" for="InitialHoverPreloadCount">Preload count</label>
+                    <input is="emby-input" type="number" id="InitialHoverPreloadCount" name="InitialHoverPreloadCount"
+                      min="0" max="24" step="1" />
+                    <div class="fieldDescription">How many studio videos are prewarmed for instant playback (0-24).
+                    </div>
+                  </div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription" style="margin-top: 1em;">
+                  <label>
+                    <input is="emby-checkbox" type="checkbox" id="RandomOrder" name="RandomOrder" />
+                    <span>Randomize studio order</span>
+                  </label>
+                  <div class="fieldDescription">Shuffles the studio cards on each Home screen visit.</div>
+                </div>
+              </div>
+
+              <!-- Click Action Card -->
+              <div class="config-card">
+                <div class="config-card-title">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+                  </svg>
+                  <span>Studio Click Action</span>
+                </div>
+                <div class="selectContainer" style="margin-top: 0.8em;">
+                  <label class="selectLabel" for="ClickAction">Action on Studio Click</label>
+                  <select is="emby-select" id="ClickAction" name="ClickAction" class="emby-select-withcolor">
+                    <option value="modal">In-App Popup Modal (Catalog with Movies &amp; Series)</option>
+                    <option value="library">Jellyfin Studio Page (Native with Movies &amp; Series Tabs)</option>
+                    <option value="list">Jellyfin Filtered List (Library Filter)</option>
+                  </select>
+                  <div class="fieldDescription">
+                    Choose whether clicking a studio tile opens the in-app popup modal or navigates directly to
+                    Jellyfin's filtered library view for that studio (also supports opening in a new tab via
+                    middle-click / right-click).
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- MARK: TAB 2:
+           CARD DESIGNS & THEMES
+           -->
+          <div id="tab-designs" class="studio-tab-content" style="display: none;">
+            <div class="fullwidth-cards-container">
+
+              <!-- Theme Selection Card -->
+              <div class="config-card">
+                <div class="config-card-title">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.28 19.64 10.59 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z" />
+                  </svg>
+                  <span>Select Card Theme</span>
+                </div>
+                <div class="fieldDescription" style="margin-bottom: 1.2em;">
+                  Choose the visual style for the studio tiles on the home screen.
+                </div>
+
+                <div class="themes-selector-grid">
+                  <!-- Theme 1: Cinematic Classic -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="disney-plus" />
+                    <div class="theme-card-preview theme-disney-plus-preview">
+                      <div class="preview-badge">Cinematic Classic</div>
+                      <div class="preview-desc">Dark glossy gradient, smooth zoom, elegant white glow</div>
+                    </div>
+                  </label>
+
+                  <!-- Theme 2: Cinematic Borderless -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="cinematic" />
+                    <div class="theme-card-preview theme-cinematic-preview">
+                      <div class="preview-badge">Cinematic Borderless</div>
+                      <div class="preview-desc">Minimalist, deep ambient shadow, full poster feel</div>
+                    </div>
+                  </label>
+
+                  <!-- Theme 3: Compact Pill -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="compact-pill" />
+                    <div class="theme-card-preview theme-pill-preview">
+                      <div class="preview-badge">Compact Pill</div>
+                      <div class="preview-desc">Streamlined horizontal badge, great for dense rows</div>
+                    </div>
+                  </label>
+
+                  <!-- Theme 4: Cyberpunk Neon -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="neon-glow" />
+                    <div class="theme-card-preview theme-neon-preview">
+                      <div class="preview-badge">Cyberpunk Neon</div>
+                      <div class="preview-desc">High contrast, vivid cyan neon animated glow</div>
+                    </div>
+                  </label>
+
+                  <!-- Theme 5: Jellyfin Dark -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="jellyfin-dark" />
+                    <div class="theme-card-preview theme-jellyfin-dark-preview">
+                      <div class="preview-badge">Jellyfin Dark</div>
+                      <div class="preview-desc">Matches Jellyfin dark mode, native card palette &amp; blue glow</div>
+                    </div>
+                  </label>
+
+                  <!-- Theme 6: Jellyfin Light -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="jellyfin-light" />
+                    <div class="theme-card-preview theme-jellyfin-light-preview">
+                      <div class="preview-badge">Jellyfin Light</div>
+                      <div class="preview-desc">Clean bright card with crisp dark contrast logos</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Card Sizing Card  -->
+              <div class="config-card">
+                <div class="config-card-title">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2zm14 14H5V5h12v14z" />
+                  </svg>
+                  <span>Card Sizing</span>
+                </div>
+                <div class="selectContainer" style="margin-top: 0.8em;">
+                  <label class="selectLabel" for="CardSize">Desktop Card Dimensions</label>
+                  <select is="emby-select" id="CardSize" name="CardSize" class="emby-select-withcolor">
+                    <option value="compact">Compact (176px &times; 98px)</option>
+                    <option value="standard" selected>Standard (216px &times; 122px)</option>
+                    <option value="large">Large (260px &times; 146px)</option>
+                    <option value="library">Library / Continue Watching (Native Size)</option>
+                  </select>
+                  <div class="fieldDescription">
+                    Determines the tile dimensions across all studio rows. "Library / Continue Watching" dynamically
+                    matches the exact size of your native home tiles.
+                  </div>
+                </div>
+
+                <div class="selectContainer" style="margin-top: 1.2em;">
+                  <label class="selectLabel" for="MobileCardSize">Mobile Card Dimensions</label>
+                  <select is="emby-select" id="MobileCardSize" name="MobileCardSize" class="emby-select-withcolor">
+                    <option value="compact" selected>Small / Compact (130px &times; 74px)</option>
+                    <option value="standard">Medium / Standard (168px &times; 94px)</option>
+                    <option value="library">Library / Continue Watching (Native Size)</option>
+                  </select>
+                  <div class="fieldDescription">
+                    Determines the tile dimensions on mobile devices (&lt; 768px).
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- MARK: TAB 3:
+           STUDIO MANAGEMENT
+           -->
+          <div id="tab-studios" class="studio-tab-content" style="display: none;">
+            <div class="config-card">
+              <div class="config-card-title studio-card-header"
+                style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8em; margin: -1.4em -1.4em 1em -1.4em !important; padding: 1.2em 1.4em 0.8em 1.4em !important;">
+                <div style="display: flex; align-items: center; gap: 0.6em;">
+                  <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                    <path
+                      d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z" />
+                  </svg>
+                  <span>Configured Studios</span>
+                </div>
+                <div style="display: flex; gap: 0.6em; flex-wrap: wrap; align-items: center;">
+                  <button is="emby-button" type="button" id="btnAddStudio" class="raised emby-button studio-header-btn">
+                    <i class="material-icons" style="font-size: 16px;">add</i>
+                    <span>Add Custom Studio</span>
+                  </button>
+                  <button is="emby-button" type="button" id="btnResetStudios"
+                    class="button-cancel emby-button studio-header-btn">
+                    <i class="material-icons" style="font-size: 16px;">refresh</i>
+                    <span>Reset Defaults</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="fieldDescription" style="margin-top: 0.8em; margin-bottom: 1.2em;">
+                Drag and drop to reorder studios. Uncheck to hide. Add your own studios with custom logos and
+                trailers. Click on a logo to preview full image or on the trailer button to watch.
+              </div>
+
+              <!-- Studios Drag & Drop List -->
+              <div id="studiosContainer" class="studios-manager-list"></div>
+
+              <!-- Add Studio Bottom Button -->
+              <div style="display: flex; justify-content: center; margin-top: 1.4em;">
+                <button is="emby-button" type="button" id="btnAddStudioBottom"
+                  class="raised emby-button studio-header-btn">
+                  <i class="material-icons" style="font-size: 16px;">add</i>
+                  <span>Add Custom Studio</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Linking Guide Card -->
+            <div class="config-card" style="margin-top: 1.4em;">
+              <div class="config-card-title">
+                <svg style="width: 20px; height: 20px; fill: #00a4dc;" viewBox="0 0 24 24">
+                  <path
+                    d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+                </svg>
+                <span>Linking a Movie or Show to a Studio</span>
+              </div>
+              <div style="font-size: 0.9em; line-height: 1.6; color: rgba(255, 255, 255, 0.75);">
+                <p style="margin-top: 0; margin-bottom: 0.8em;">
+                  Studio Hubs automatically groups your library by the <strong>"Studios"</strong> metadata field on each
+                  item.
+                  If a movie or series isn't showing up under the studio hub or in its catalog modal as expected:
+                </p>
+                <ol style="padding-left: 1.4em; margin-bottom: 0.8em;">
+                  <li>Open the item in Jellyfin and click the pencil (<strong>Edit Metadata</strong>) icon.</li>
+                  <li>Scroll to the <strong>Studios</strong> field.</li>
+                  <li>Add the studio's name exactly as it appears in the Studio Management list above (e.g.
+                    <code>Marvel Studios</code>, <code>Pixar</code>, or <code>Warner Bros. Pictures</code>) or one of
+                    its configured aliases.
+                  </li>
+                  <li>Save the metadata change.</li>
+                </ol>
+                <p style="margin-bottom: 0; color: #888; font-size: 0.95em;">
+                  The item will appear on its studio hub and in the modal overview upon the next refresh.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 100px;"></div>
+
+          <div class="form-actions-sticky">
+            <div class="sticky-footer-content">
+              <div class="refresh-notice-icon">
+                <span>Note: Page refresh (F5 / Ctrl+R) required after saving.</span>
+                <i class="material-icons">info</i>
+              </div>
+              <div class="sticky-buttons">
+                <button is="emby-button" type="button" class="raised button-cancel block btnCancel"
+                  onclick="history.back();">
+                  <span>${ButtonCancel}</span>
+                </button>
+                <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                  <span>${Save}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- MARK: STUDIO EDIT
+        ADD MODAL
+         -->
+        <div id="studioEditModal" class="studio-admin-modal" style="display: none;">
+          <div class="studio-admin-modal-backdrop"></div>
+          <div class="studio-admin-modal-dialog">
+            <div class="studio-admin-modal-header">
+              <h3 id="modalStudioTitle" style="margin:0;">Add / Edit Studio</h3>
+              <button type="button" id="btnCloseStudioModal" class="studio-admin-modal-close" aria-label="Close"><span class="material-icons close"></span></button>
+            </div>
+            <div class="studio-admin-modal-body">
+              <input type="hidden" id="editStudioId" />
+              <input type="hidden" id="editStudioIsDefault" />
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2em;">
+                <div class="inputContainer" style="margin: 0;">
+                  <label class="inputLabel" for="editStudioName">Studio Name *</label>
+                  <input is="emby-input" type="text" id="editStudioName" required placeholder="e.g. A24" />
+                  <div class="fieldDescription">The display name of the studio.</div>
+                </div>
+
+                <div class="inputContainer" style="margin: 0;">
+                  <label class="inputLabel" for="editStudioAliases">Aliases &amp; Search Terms</label>
+                  <input is="emby-input" type="text" id="editStudioAliases"
+                    placeholder="e.g. a24 films, a24 productions" />
+                  <div class="fieldDescription">Comma-separated alternative names for library matching.</div>
+                </div>
+              </div>
+
+              <!-- 2-Column Grid for Media: Logo & Video -->
+              <div class="modal-media-grid">
+
+                <!-- MARK: Studio Logo
+                 -->
+                <div class="modal-media-col">
+                  <label class="inputLabel">Studio Logo (Image)</label>
+
+                  <div id="logoDropzone" class="studio-media-dropzone"
+                    title="Drag &amp; drop an image here, or click to upload">
+                    <div id="logoDropzonePrompt" class="dropzone-prompt">
+                      <i class="material-icons">cloud_upload</i>
+                      <div class="dropzone-title">Drag &amp; drop logo here</div>
+                      <div class="dropzone-subtitle">or click to browse (.png, .webp, .svg, .jpg)</div>
+                    </div>
+
+                    <div id="logoPreviewContainer" class="media-preview-container" style="display: none;">
+                      <img id="editLogoPreview" src="" alt="Logo preview" />
+                      <div class="dropzone-overlay-hint">Drag new file to replace &bull; Click to enlarge</div>
+                    </div>
+
+                    <div id="logoDropzoneActions" class="dropzone-actions" style="display: none;">
+                      <button type="button" id="btnZoomLogo" class="dropzone-action-btn" title="View enlarged logo">
+                        <i class="material-icons">zoom_in</i>
+                      </button>
+                      <button type="button" id="btnClearLogo" class="dropzone-action-btn btn-clear-media"
+                        title="Remove logo">
+                        <i class="material-icons">delete</i>
+                      </button>
+                    </div>
+
+                    <input type="file" id="editLogoFile" accept=".png,.webp,.svg,.jpg,.jpeg" style="display: none;" />
+                  </div>
+
+                  <div class="media-input-row">
+                    <input is="emby-input" type="text" id="editLogoUrl"
+                      placeholder="Image URL / path (e.g. studios/disney.webp)" class="media-path-input" />
+                    <button is="emby-button" type="button" id="btnUploadLogo"
+                      class="raised emby-button upload-action-btn" title="Choose file">
+                      <i class="material-icons">folder_open</i>
+                      <span>Browse</span>
+                    </button>
+                  </div>
+                  <div class="fieldDescription">PNG or WebP with transparent background recommended.</div>
+                </div>
+
+                <!-- MARK: Intro Trailer (Video)
+                 -->
+                <div class="modal-media-col">
+                  <label class="inputLabel">Intro Trailer (Video - optional)</label>
+
+                  <div id="videoDropzone" class="studio-media-dropzone"
+                    title="Drag &amp; drop a video here, or click to upload">
+                    <div id="videoDropzonePrompt" class="dropzone-prompt">
+                      <i class="material-icons">movie</i>
+                      <div class="dropzone-title">Drag &amp; drop trailer here</div>
+                      <div class="dropzone-subtitle">or click to browse (.mp4, .webm)</div>
+                    </div>
+
+                    <div id="videoPreviewContainer" class="media-preview-container" style="display: none;">
+                      <video id="editVideoPreview" src="" playsinline muted loop></video>
+                      <div class="dropzone-overlay-hint">Drag new file to replace &bull; Click to play</div>
+                    </div>
+
+                    <div id="videoDropzoneActions" class="dropzone-actions" style="display: none;">
+                      <button type="button" id="btnPlayVideo" class="dropzone-action-btn"
+                        title="Play trailer in lightbox">
+                        <i class="material-icons">play_arrow</i>
+                      </button>
+                      <button type="button" id="btnClearVideo" class="dropzone-action-btn btn-clear-media"
+                        title="Remove trailer">
+                        <i class="material-icons">delete</i>
+                      </button>
+                    </div>
+
+                    <input type="file" id="editVideoFile" accept=".mp4,.webm,.m4v,.mov" style="display: none;" />
+                  </div>
+
+                  <div class="media-input-row">
+                    <input is="emby-input" type="text" id="editVideoUrl"
+                      placeholder="Video URL / path (e.g. videos/disney.mp4)" class="media-path-input" />
+                    <button is="emby-button" type="button" id="btnUploadVideo"
+                      class="raised emby-button upload-action-btn" title="Choose file">
+                      <i class="material-icons">folder_open</i>
+                      <span>Browse</span>
+                    </button>
+                  </div>
+                  <div class="fieldDescription">MP4 or WebM video. Plays on card hover if enabled.</div>
+                </div>
+
+              </div>
+
+            </div>
+            <div class="studio-admin-modal-footer">
+              <button is="emby-button" type="button" id="btnCancelEditStudio" class="button-cancel emby-button">
+                <span>Cancel</span>
+              </button>
+              <button is="emby-button" type="button" id="btnSaveEditStudio" class="raised button-submit emby-button">
+                <span>Apply</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARK: MEDIA LIGHTBOX MODAL
+         (For large image preview & trailer playback)
+         -->
+        <div id="mediaLightboxModal" class="studio-admin-modal" style="display: none;">
+          <div class="studio-admin-modal-backdrop" id="mediaLightboxBackdrop"></div>
+          <div class="studio-lightbox-dialog">
+            <div class="studio-lightbox-header">
+              <h4 id="mediaLightboxTitle" style="margin: 0; color: #fff;">Media Preview</h4>
+              <button type="button" id="btnCloseLightbox" class="studio-admin-modal-close" aria-label="Close"><span class="material-icons close"></span></button>
+            </div>
+            <div class="studio-lightbox-body" id="mediaLightboxBody">
+              <img id="lightboxImage" src="" alt="Enlarged Logo" style="display: none;" />
+              <video id="lightboxVideo" src="" controls playsinline autoplay style="display: none;"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARK: RESET CONFIRMATION MODAL
+         -->
+        <div id="resetConfirmModal" class="studio-admin-modal" style="display: none;">
+          <div class="studio-admin-modal-backdrop" id="resetConfirmBackdrop"></div>
+          <div class="studio-admin-modal-dialog" style="max-width: 480px; text-align: center;">
+            <div class="studio-admin-modal-header" style="justify-content: center; position: relative;">
+              <h3
+                style="margin: 0; font-size: 1.25rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="material-icons" style="color: #f59e0b; font-size: 24px;">warning</i>
+                <span>Reset Studios</span>
+              </h3>
+              <button type="button" id="btnCloseResetModal" class="studio-admin-modal-close"
+                style="position: absolute; right: 18px;" aria-label="Close"><span class="material-icons close"></span></button>
+            </div>
+            <div class="studio-admin-modal-body"
+              style="padding: 24px 22px; font-size: 1.02em; color: #d0d0d0; line-height: 1.5;">
+              <p style="margin: 0;">Are you sure you want to reset all studios to defaults?</p>
+              <p style="margin: 10px 0 0 0; font-size: 0.88em; color: #888;">This will restore all default studios,
+                reset custom order, and remove any added custom studios.</p>
+            </div>
+            <div class="studio-admin-modal-footer" style="justify-content: center; gap: 14px;">
+              <button is="emby-button" type="button" id="btnCancelResetStudios" class="studio-btn-cancel emby-button">
+                <span>Cancel</span>
+              </button>
+              <button is="emby-button" type="button" id="btnConfirmResetStudios" class="studio-btn-danger emby-button">
+                <span>Reset to Defaults</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARK: DELETE CONFIRMATION MODAL
+         -->
+        <div id="deleteConfirmModal" class="studio-admin-modal" style="display: none;">
+          <div class="studio-admin-modal-backdrop" id="deleteConfirmBackdrop"></div>
+          <div class="studio-admin-modal-dialog" style="max-width: 480px; text-align: center;">
+            <div class="studio-admin-modal-header" style="justify-content: center; position: relative;">
+              <h3
+                style="margin: 0; font-size: 1.25rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="material-icons" style="color: #ff5252; font-size: 24px;">delete_forever</i>
+                <span>Delete Studio</span>
+              </h3>
+              <button type="button" id="btnCloseDeleteModal" class="studio-admin-modal-close"
+                style="position: absolute; right: 18px;">&times;</button>
+            </div>
+            <div class="studio-admin-modal-body"
+              style="padding: 24px 22px; font-size: 1.02em; color: #d0d0d0; line-height: 1.5;">
+              <p style="margin: 0;">Are you sure you want to delete studio <strong id="deleteStudioTargetName"
+                  style="color: #fff;"></strong>?</p>
+              <p style="margin: 10px 0 0 0; font-size: 0.88em; color: #888;">This studio will be removed from your list
+                (built-in studios can be restored anytime via "Reset Defaults").</p>
+            </div>
+            <div class="studio-admin-modal-footer" style="justify-content: center; gap: 14px;">
+              <button is="emby-button" type="button" id="btnCancelDeleteStudio" class="studio-btn-cancel emby-button">
+                <span>Cancel</span>
+              </button>
+              <button is="emby-button" type="button" id="btnConfirmDeleteStudio" class="studio-btn-danger emby-button">
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MARK: SCRIPTS
+     -->
+    <script>
+      var StudioHubsEnhancedConfigurationPage = {
+        pluginId: "0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c",
+        studios: []
+      };
+
+      function showStudioTab(tabId, btn) {
+        var page = document.querySelector("#StudioHubsEnhancedConfigurationPage");
+        if (!page) return;
+        page.querySelectorAll(".studio-tab-content").forEach(function (el) { el.style.display = "none"; });
+        page.querySelectorAll(".jellyfin-tab-button").forEach(function (b) { b.classList.remove("active"); });
+        var tab = page.querySelector("#" + tabId);
+        if (tab) {
+          tab.style.display = "block";
+          var grid = tab.querySelector(".general-cards-grid");
+          if (grid) {
+            var orig = grid.style.columnCount;
+            grid.style.columnCount = "1";
+            grid.offsetHeight;
+            grid.style.columnCount = orig || "";
+          }
+        }
+        if (btn) btn.classList.add("active");
+      }
+
+      (function () {
+        var page = document.querySelector("#StudioHubsEnhancedConfigurationPage");
+
+        // Keep the fixed footer clear of the dashboard sidebar drawer
+        var offsetFooter = function () {
+          var left = 0;
+          document.querySelectorAll('.MuiDrawer-paper, .mainDrawer').forEach(function (d) {
+            var r = d.getBoundingClientRect();
+            if (r.width > 0 && r.right > left) left = Math.round(r.right);
+          });
+          page.style.setProperty('--sh-footer-left', left + 'px');
+        };
+        window.addEventListener('resize', offsetFooter);
+
+        page.addEventListener("pageshow", function () {
+          offsetFooter();
+          Dashboard.showLoadingMsg();
+
+          // Toggle custom placement inputs
+          var placementSelect = page.querySelector("#Placement");
+          if (placementSelect) {
+            placementSelect.addEventListener("change", function () {
+              var customGroup = page.querySelector("#customPlacementGroup");
+              if (customGroup) customGroup.style.display = (this.value === "Custom") ? "block" : "none";
+            });
+          }
+
+          // Toggle custom section title input based on HideSectionTitle
+          var hideSectionTitleCheckbox = page.querySelector("#HideSectionTitle");
+          if (hideSectionTitleCheckbox) {
+            hideSectionTitleCheckbox.addEventListener("change", function () {
+              var customTitleGroup = page.querySelector("#customSectionTitleGroup");
+              if (customTitleGroup) customTitleGroup.style.display = this.checked ? "none" : "block";
+            });
+          }
+
+          // Toggle hover video dependent inputs
+          var hoverVideoCheckbox = page.querySelector("#HoverVideo");
+          if (hoverVideoCheckbox) {
+            hoverVideoCheckbox.addEventListener("change", function () {
+              var videoGroup = page.querySelector("#hoverVideoDependentOptions");
+              if (videoGroup) videoGroup.style.display = this.checked ? "block" : "none";
+            });
+          }
+
+          ApiClient.getPluginConfiguration(StudioHubsEnhancedConfigurationPage.pluginId).then(function (config) {
+            page.querySelector("#IsEnabled").checked = config.IsEnabled !== false;
+            page.querySelector("#Placement").value = config.Placement || "BelowContinueWatching";
+            page.querySelector("#CustomPlacementSelector").value = config.CustomPlacementSelector || "";
+            page.querySelector("#HideSectionTitle").checked = config.HideSectionTitle === true;
+            var customTitleGroup = page.querySelector("#customSectionTitleGroup");
+            if (customTitleGroup) customTitleGroup.style.display = (config.HideSectionTitle === true) ? "none" : "block";
+            page.querySelector("#SectionTitle").value = config.SectionTitle || "";
+            page.querySelector("#HoverVideo").checked = config.HoverVideo !== false;
+            var videoGroup = page.querySelector("#hoverVideoDependentOptions");
+            if (videoGroup) videoGroup.style.display = (config.HoverVideo !== false) ? "block" : "none";
+            page.querySelector("#MuteHoverVideo").checked = config.MuteHoverVideo !== false;
+            if (page.querySelector("#ClickAction")) {
+              page.querySelector("#ClickAction").value = config.ClickAction || "modal";
+            }
+            page.querySelector("#RandomOrder").checked = config.RandomOrder === true;
+            page.querySelector("#InitialHoverPreloadCount").value = config.InitialHoverPreloadCount != null ? config.InitialHoverPreloadCount : 5;
+            page.querySelector("#CardSize").value = config.CardSize || "standard";
+            if (page.querySelector("#MobileCardSize")) {
+              page.querySelector("#MobileCardSize").value = config.MobileCardSize || "compact";
+            }
+
+            // Placement visibility
+            if (config.Placement === "Custom") {
+              var customGroup = page.querySelector("#customPlacementGroup");
+              if (customGroup) customGroup.style.display = "block";
+            }
+
+            // Radio theme
+            var design = config.CardDesign || "disney-plus";
+            var radio = page.querySelector('input[name="CardDesign"][value="' + design + '"]');
+            if (radio) {
+              radio.checked = true;
+            } else {
+              var fallbackRadio = page.querySelector('input[name="CardDesign"][value="disney-plus"]');
+              if (fallbackRadio) fallbackRadio.checked = true;
+            }
+
+            // Studios, Deduplicate by ID
+            var rawStudios = Array.isArray(config.Studios) ? config.Studios : [];
+            var seenIds = {};
+            var uniqueStudios = [];
+            for (var i = 0; i < rawStudios.length; i++) {
+              var s = rawStudios[i];
+              var id = String(s.Id || s.id || "").toLowerCase().trim();
+              if (!id || !seenIds[id]) {
+                if (id) seenIds[id] = true;
+                uniqueStudios.push(s);
+              }
+            }
+            StudioHubsEnhancedConfigurationPage.studios = uniqueStudios;
+            renderStudiosManager();
+
+            Dashboard.hideLoadingMsg();
+          }).catch(function (err) {
+            console.error("🎥Studio Hubs Enhanced: Failed to load configuration:", err);
+            Dashboard.hideLoadingMsg();
+          });
+        });
+
+        // Form Submission
+        page.querySelector("#StudioHubsEnhancedConfigForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          Dashboard.showLoadingMsg();
+
+          var selectedDesignRadio = page.querySelector('input[name="CardDesign"]:checked');
+          var cardDesign = selectedDesignRadio ? selectedDesignRadio.value : "disney-plus";
+
+          // Deduplicate studios before saving
+          var seenSaveIds = {};
+          var uniqueSaveStudios = [];
+          for (var i = 0; i < StudioHubsEnhancedConfigurationPage.studios.length; i++) {
+            var st = StudioHubsEnhancedConfigurationPage.studios[i];
+            var sid = String(st.Id || st.id || "").toLowerCase().trim();
+            if (!sid || !seenSaveIds[sid]) {
+              if (sid) seenSaveIds[sid] = true;
+              uniqueSaveStudios.push(st);
+            }
+          }
+
+          var config = {
+            IsEnabled: page.querySelector("#IsEnabled").checked,
+            Placement: page.querySelector("#Placement").value,
+            CustomPlacementSelector: page.querySelector("#CustomPlacementSelector").value,
+            HideSectionTitle: page.querySelector("#HideSectionTitle").checked,
+            SectionTitle: page.querySelector("#SectionTitle").value,
+            HoverVideo: page.querySelector("#HoverVideo").checked,
+            MuteHoverVideo: page.querySelector("#MuteHoverVideo").checked,
+            ClickAction: page.querySelector("#ClickAction") ? page.querySelector("#ClickAction").value : "modal",
+            RandomOrder: page.querySelector("#RandomOrder").checked,
+            InitialHoverPreloadCount: parseInt(page.querySelector("#InitialHoverPreloadCount").value || "5", 10),
+            CardDesign: cardDesign,
+            CardSize: page.querySelector("#CardSize").value,
+            MobileCardSize: page.querySelector("#MobileCardSize") ? page.querySelector("#MobileCardSize").value : "compact",
+            Studios: uniqueSaveStudios
+          };
+
+          ApiClient.updatePluginConfiguration(StudioHubsEnhancedConfigurationPage.pluginId, config).then(function (result) {
+            Dashboard.processPluginConfigurationUpdateResult(result);
+          }).catch(function (err) {
+            console.error("🎥Studio Hubs Enhanced: Error saving config:", err);
+            Dashboard.alert("Failed to save settings: " + err);
+            Dashboard.hideLoadingMsg();
+          });
+        });
+
+        // Asset URL Resolution
+        function resolveAssetUrl(url) {
+          if (!url) return "";
+          var u = String(url).trim();
+          if (u.startsWith("http://") || u.startsWith("https://") || u.startsWith("/")) return u;
+          if (!u.startsWith("Resources/") && !u.startsWith("Assets/")) {
+            u = "Resources/" + u;
+          }
+          return "/StudioHubsEnhanced/" + u;
+        }
+
+        // Studio Management
+        function renderStudiosManager() {
+          var container = page.querySelector("#studiosContainer");
+          if (!container) return;
+          container.innerHTML = "";
+
+          StudioHubsEnhancedConfigurationPage.studios.forEach(function (studio, index) {
+            studio.order = index + 1;
+            studio.Order = index + 1;
+
+            var item = document.createElement("div");
+            item.className = "studio-manager-item";
+            item.draggable = true;
+            item.dataset.index = index;
+
+            // Drag handle
+            var handle = document.createElement("div");
+            handle.className = "studio-manager-handle";
+            handle.title = "Drag to reorder";
+            handle.innerHTML = '<i class="material-icons">drag_indicator</i>';
+
+            // Checkbox
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.className = "studio-manager-cb";
+            cb.checked = studio.IsEnabled !== false;
+            cb.title = "Enable or disable this studio";
+            cb.addEventListener("change", function () {
+              studio.IsEnabled = cb.checked;
+            });
+
+            // Logo thumbnail
+            var thumbWrap = document.createElement("div");
+            thumbWrap.className = "studio-manager-thumb-wrap";
+            thumbWrap.title = "Click to enlarge logo";
+
+            var thumb = document.createElement("img");
+            thumb.className = "studio-manager-thumb";
+            thumb.src = resolveAssetUrl(studio.LogoUrl);
+            thumb.onerror = function () { thumb.style.visibility = "hidden"; };
+
+            thumbWrap.appendChild(thumb);
+            thumbWrap.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              openImageLightbox(studio.Name + " - Logo", studio.LogoUrl);
+            });
+
+            // Name
+            var name = document.createElement("div");
+            name.className = "studio-manager-name";
+            name.textContent = studio.Name;
+
+            // Badge
+            var badge = document.createElement("div");
+            badge.className = "studio-manager-badge";
+            badge.textContent = studio.IsDefault ? "Built-in" : "Custom";
+
+            // Actions (Move Up/Down, Trailer preview, Edit, Delete)
+            var actions = document.createElement("div");
+            actions.style.display = "flex";
+            actions.style.alignItems = "center";
+            actions.style.gap = "8px";
+
+            // Move Up Button
+            var upBtn = document.createElement("button");
+            upBtn.type = "button";
+            upBtn.className = "btn-action-move emby-button";
+            upBtn.title = "Move Up";
+            upBtn.disabled = (index === 0);
+            upBtn.innerHTML = '<i class="material-icons" style="font-size:16px;">arrow_upward</i>';
+            upBtn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              if (index > 0) {
+                var moved = StudioHubsEnhancedConfigurationPage.studios.splice(index, 1)[0];
+                StudioHubsEnhancedConfigurationPage.studios.splice(index - 1, 0, moved);
+                renderStudiosManager();
+              }
+            });
+            actions.appendChild(upBtn);
+
+            // Move Down Button
+            var downBtn = document.createElement("button");
+            downBtn.type = "button";
+            downBtn.className = "btn-action-move emby-button";
+            downBtn.title = "Move Down";
+            downBtn.disabled = (index === StudioHubsEnhancedConfigurationPage.studios.length - 1);
+            downBtn.innerHTML = '<i class="material-icons" style="font-size:16px;">arrow_downward</i>';
+            downBtn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              if (index < StudioHubsEnhancedConfigurationPage.studios.length - 1) {
+                var moved = StudioHubsEnhancedConfigurationPage.studios.splice(index, 1)[0];
+                StudioHubsEnhancedConfigurationPage.studios.splice(index + 1, 0, moved);
+                renderStudiosManager();
+              }
+            });
+            actions.appendChild(downBtn);
+
+            // Trailer Preview Button
+            if (studio.VideoUrl) {
+              var trailerBtn = document.createElement("button");
+              trailerBtn.type = "button";
+              trailerBtn.className = "btn-trailer-preview emby-button";
+              trailerBtn.title = "Watch trailer intro";
+              trailerBtn.innerHTML = '<i class="material-icons" style="font-size:16px;">play_arrow</i><span>Trailer</span>';
+              trailerBtn.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                openVideoLightbox(studio.Name + " - Intro Trailer", studio.VideoUrl);
+              });
+              actions.appendChild(trailerBtn);
+            }
+
+            // Edit Button
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "btn-action-edit emby-button";
+            editBtn.title = "Edit Studio";
+            editBtn.innerHTML = '<i class="material-icons" style="font-size:16px;">edit</i>';
+            editBtn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              openEditModal(studio, index);
+            });
+            actions.appendChild(editBtn);
+
+            // Delete Button (for any studio)
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-action-delete emby-button";
+            delBtn.title = "Delete Studio";
+            delBtn.innerHTML = '<i class="material-icons" style="font-size:16px;">delete</i>';
+            delBtn.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              openDeleteModal(studio, index);
+            });
+            actions.appendChild(delBtn);
+
+            item.appendChild(handle);
+            item.appendChild(cb);
+            item.appendChild(thumbWrap);
+            item.appendChild(name);
+            item.appendChild(badge);
+            item.appendChild(actions);
+
+            // Drag Events
+            item.addEventListener("dragstart", function (ev) {
+              item.classList.add("is-dragging");
+              ev.dataTransfer.effectAllowed = "move";
+              ev.dataTransfer.setData("text/plain", index);
+            });
+
+            item.addEventListener("dragend", function () {
+              item.classList.remove("is-dragging");
+            });
+
+            item.addEventListener("dragover", function (ev) {
+              ev.preventDefault();
+              ev.dataTransfer.dropEffect = "move";
+            });
+
+            item.addEventListener("drop", function (ev) {
+              ev.preventDefault();
+              var srcIdx = parseInt(ev.dataTransfer.getData("text/plain"), 10);
+              var destIdx = index;
+              if (srcIdx !== destIdx && !isNaN(srcIdx)) {
+                var moved = StudioHubsEnhancedConfigurationPage.studios.splice(srcIdx, 1)[0];
+                StudioHubsEnhancedConfigurationPage.studios.splice(destIdx, 0, moved);
+                renderStudiosManager();
+              }
+            });
+
+            container.appendChild(item);
+          });
+        }
+
+        // Delete Confirmation Modal
+        var deleteModal = page.querySelector("#deleteConfirmModal");
+        var activeDeleteIndex = -1;
+
+        function openDeleteModal(studio, index) {
+          activeDeleteIndex = (index !== undefined) ? index : -1;
+          page.querySelector("#deleteStudioTargetName").textContent = '"' + (studio ? (studio.Name || "Custom Studio") : "") + '"';
+          if (deleteModal) deleteModal.style.display = "flex";
+        }
+
+        function closeDeleteModal() {
+          activeDeleteIndex = -1;
+          if (deleteModal) deleteModal.style.display = "none";
+        }
+
+        page.querySelector("#btnCloseDeleteModal").addEventListener("click", closeDeleteModal);
+        page.querySelector("#btnCancelDeleteStudio").addEventListener("click", closeDeleteModal);
+        page.querySelector("#deleteConfirmBackdrop").addEventListener("click", closeDeleteModal);
+
+        page.querySelector("#btnConfirmDeleteStudio").addEventListener("click", function () {
+          if (activeDeleteIndex >= 0 && activeDeleteIndex < StudioHubsEnhancedConfigurationPage.studios.length) {
+            StudioHubsEnhancedConfigurationPage.studios.splice(activeDeleteIndex, 1);
+            renderStudiosManager();
+          }
+          closeDeleteModal();
+        });
+
+        // Reset to Defaults Modal
+        var resetModal = page.querySelector("#resetConfirmModal");
+
+        function openResetModal() {
+          if (resetModal) resetModal.style.display = "flex";
+        }
+
+        function closeResetModal() {
+          if (resetModal) resetModal.style.display = "none";
+        }
+
+        page.querySelector("#btnResetStudios").addEventListener("click", openResetModal);
+        page.querySelector("#btnCloseResetModal").addEventListener("click", closeResetModal);
+        page.querySelector("#btnCancelResetStudios").addEventListener("click", closeResetModal);
+        page.querySelector("#resetConfirmBackdrop").addEventListener("click", closeResetModal);
+
+        page.querySelector("#btnConfirmResetStudios").addEventListener("click", function () {
+          closeResetModal();
+          Dashboard.showLoadingMsg();
+          fetch("/StudioHubsEnhanced/ResetDefaults", {
+            method: "POST",
+            headers: {
+              "Authorization": 'MediaBrowser Token="' + ApiClient.accessToken() + '"'
+            }
+          }).then(function (res) { return res.json(); }).then(function (data) {
+            if (data && data.config && data.config.Studios) {
+              StudioHubsEnhancedConfigurationPage.studios = data.config.Studios;
+              renderStudiosManager();
+            }
+            Dashboard.hideLoadingMsg();
+          }).catch(function (e) {
+            console.error("🎥Studio Hubs Enhanced: ResetDefaults failed:", e);
+            Dashboard.hideLoadingMsg();
+          });
+        });
+
+        // Studio Edit / Add Modal
+        var modal = page.querySelector("#studioEditModal");
+        var activeEditIndex = -1;
+        var activeAddPosition = "top";
+
+        function openEditModal(studio, index, insertPosition) {
+          activeEditIndex = (index !== undefined) ? index : -1;
+          activeAddPosition = insertPosition || "top";
+          page.querySelector("#modalStudioTitle").textContent = studio ? "Edit Studio: " + studio.Name : "Add Custom Studio";
+          page.querySelector("#editStudioId").value = studio ? studio.Id : "";
+          page.querySelector("#editStudioIsDefault").value = studio ? (studio.IsDefault ? "1" : "0") : "0";
+          page.querySelector("#editStudioName").value = studio ? studio.Name : "";
+          page.querySelector("#editStudioAliases").value = studio && studio.Aliases ? studio.Aliases.join(", ") : "";
+          page.querySelector("#editLogoUrl").value = studio ? (studio.LogoUrl || "") : "";
+          page.querySelector("#editVideoUrl").value = studio ? (studio.VideoUrl || "") : "";
+
+          updateLogoPreview(studio ? studio.LogoUrl : "");
+          updateVideoPreview(studio ? studio.VideoUrl : "");
+
+          modal.style.display = "flex";
+        }
+
+        function closeEditModal() {
+          var vid = page.querySelector("#editVideoPreview");
+          if (vid) {
+            vid.pause();
+            vid.src = "";
+          }
+          modal.style.display = "none";
+        }
+
+        page.querySelector("#btnCloseStudioModal").addEventListener("click", closeEditModal);
+        page.querySelector("#btnCancelEditStudio").addEventListener("click", closeEditModal);
+        modal.querySelector(".studio-admin-modal-backdrop").addEventListener("click", closeEditModal);
+
+        page.querySelector("#btnAddStudio").addEventListener("click", function () {
+          openEditModal(null, -1, "top");
+        });
+
+        var btnAddStudioBottom = page.querySelector("#btnAddStudioBottom");
+        if (btnAddStudioBottom) {
+          btnAddStudioBottom.addEventListener("click", function () {
+            openEditModal(null, -1, "bottom");
+          });
+        }
+
+        function updateLogoPreview(url) {
+          var prompt = page.querySelector("#logoDropzonePrompt");
+          var container = page.querySelector("#logoPreviewContainer");
+          var actions = page.querySelector("#logoDropzoneActions");
+          var img = page.querySelector("#editLogoPreview");
+          var resolved = resolveAssetUrl(url);
+          if (resolved) {
+            img.src = resolved;
+            container.style.display = "flex";
+            if (actions) actions.style.display = "flex";
+            if (prompt) prompt.style.display = "none";
+          } else {
+            img.src = "";
+            container.style.display = "none";
+            if (actions) actions.style.display = "none";
+            if (prompt) prompt.style.display = "flex";
+          }
+        }
+
+        function updateVideoPreview(url) {
+          var prompt = page.querySelector("#videoDropzonePrompt");
+          var container = page.querySelector("#videoPreviewContainer");
+          var actions = page.querySelector("#videoDropzoneActions");
+          var vid = page.querySelector("#editVideoPreview");
+          var resolved = resolveAssetUrl(url);
+          if (resolved) {
+            vid.src = resolved;
+            container.style.display = "flex";
+            if (actions) actions.style.display = "flex";
+            if (prompt) prompt.style.display = "none";
+            vid.load();
+          } else {
+            vid.src = "";
+            container.style.display = "none";
+            if (actions) actions.style.display = "none";
+            if (prompt) prompt.style.display = "flex";
+          }
+        }
+
+        page.querySelector("#editLogoUrl").addEventListener("input", function () {
+          updateLogoPreview(this.value);
+        });
+
+        page.querySelector("#editVideoUrl").addEventListener("input", function () {
+          updateVideoPreview(this.value);
+        });
+
+        // Logo Upload Function
+        function uploadLogo(file) {
+          if (!file) return;
+          var studioId = page.querySelector("#editStudioId").value || page.querySelector("#editStudioName").value || "custom";
+          var formData = new FormData();
+          formData.append("file", file);
+
+          Dashboard.showLoadingMsg();
+          fetch("/StudioHubsEnhanced/UploadLogo?studioId=" + encodeURIComponent(studioId), {
+            method: "POST",
+            headers: {
+              "Authorization": 'MediaBrowser Token="' + ApiClient.accessToken() + '"'
+            },
+            body: formData
+          }).then(function (r) { return r.json(); }).then(function (data) {
+            Dashboard.hideLoadingMsg();
+            if (data && data.url) {
+              page.querySelector("#editLogoUrl").value = data.url;
+              updateLogoPreview(data.url);
+            }
+          }).catch(function (err) {
+            Dashboard.hideLoadingMsg();
+            Dashboard.alert("Upload failed: " + err);
+          });
+        }
+
+        // Video Upload Function
+        function uploadVideo(file) {
+          if (!file) return;
+          var studioId = page.querySelector("#editStudioId").value || page.querySelector("#editStudioName").value || "custom";
+          var formData = new FormData();
+          formData.append("file", file);
+
+          Dashboard.showLoadingMsg();
+          fetch("/StudioHubsEnhanced/UploadVideo?studioId=" + encodeURIComponent(studioId), {
+            method: "POST",
+            headers: {
+              "Authorization": 'MediaBrowser Token="' + ApiClient.accessToken() + '"'
+            },
+            body: formData
+          }).then(function (r) { return r.json(); }).then(function (data) {
+            Dashboard.hideLoadingMsg();
+            if (data && data.url) {
+              page.querySelector("#editVideoUrl").value = data.url;
+              updateVideoPreview(data.url);
+            }
+          }).catch(function (err) {
+            Dashboard.hideLoadingMsg();
+            Dashboard.alert("Upload failed: " + err);
+          });
+        }
+
+        // Logo Dropzone & Browse Events
+        var logoDropzone = page.querySelector("#logoDropzone");
+        var logoFileInput = page.querySelector("#editLogoFile");
+        if (logoDropzone && logoFileInput) {
+          logoDropzone.addEventListener("click", function (e) {
+            if (e.target.closest("#btnZoomLogo") || e.target.closest("#btnClearLogo")) return;
+            if (e.target.closest("#logoPreviewContainer") && page.querySelector("#editLogoUrl").value.trim()) {
+              var url = page.querySelector("#editLogoUrl").value.trim();
+              var name = page.querySelector("#editStudioName").value.trim() || "Studio Logo";
+              openImageLightbox(name, url);
+              return;
+            }
+            logoFileInput.click();
+          });
+
+          logoDropzone.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            logoDropzone.classList.add("is-dragover");
+          });
+
+          logoDropzone.addEventListener("dragleave", function (e) {
+            e.preventDefault();
+            logoDropzone.classList.remove("is-dragover");
+          });
+
+          logoDropzone.addEventListener("drop", function (e) {
+            e.preventDefault();
+            logoDropzone.classList.remove("is-dragover");
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+              uploadLogo(e.dataTransfer.files[0]);
+            }
+          });
+        }
+
+        page.querySelector("#btnUploadLogo").addEventListener("click", function () {
+          logoFileInput.click();
+        });
+
+        logoFileInput.addEventListener("change", function () {
+          if (this.files && this.files[0]) uploadLogo(this.files[0]);
+        });
+
+        var btnClearLogo = page.querySelector("#btnClearLogo");
+        if (btnClearLogo) {
+          btnClearLogo.addEventListener("click", function (e) {
+            e.stopPropagation();
+            page.querySelector("#editLogoUrl").value = "";
+            page.querySelector("#editLogoFile").value = "";
+            updateLogoPreview("");
+          });
+        }
+
+        var btnZoomLogo = page.querySelector("#btnZoomLogo");
+        if (btnZoomLogo) {
+          btnZoomLogo.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var url = page.querySelector("#editLogoUrl").value.trim();
+            var name = page.querySelector("#editStudioName").value.trim() || "Studio Logo";
+            if (url) openImageLightbox(name, url);
+          });
+        }
+
+        // Video Dropzone & Browse Events
+        var videoDropzone = page.querySelector("#videoDropzone");
+        var videoFileInput = page.querySelector("#editVideoFile");
+        if (videoDropzone && videoFileInput) {
+          videoDropzone.addEventListener("click", function (e) {
+            if (e.target.closest("#btnPlayVideo") || e.target.closest("#btnClearVideo")) return;
+            if (e.target.closest("#videoPreviewContainer") && page.querySelector("#editVideoUrl").value.trim()) {
+              var url = page.querySelector("#editVideoUrl").value.trim();
+              var name = page.querySelector("#editStudioName").value.trim() || "Studio Trailer";
+              openVideoLightbox(name, url);
+              return;
+            }
+            videoFileInput.click();
+          });
+
+          videoDropzone.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            videoDropzone.classList.add("is-dragover");
+          });
+
+          videoDropzone.addEventListener("dragleave", function (e) {
+            e.preventDefault();
+            videoDropzone.classList.remove("is-dragover");
+          });
+
+          videoDropzone.addEventListener("drop", function (e) {
+            e.preventDefault();
+            videoDropzone.classList.remove("is-dragover");
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+              uploadVideo(e.dataTransfer.files[0]);
+            }
+          });
+
+          // Muted hover playback inside dropzone
+          var vidPreview = page.querySelector("#editVideoPreview");
+          if (vidPreview) {
+            videoDropzone.addEventListener("mouseenter", function () {
+              if (vidPreview.src) {
+                try { vidPreview.play().catch(function () { }); } catch (e) { }
+              }
+            });
+            videoDropzone.addEventListener("mouseleave", function () {
+              if (vidPreview.src) {
+                try { vidPreview.pause(); vidPreview.currentTime = 0; } catch (e) { }
+              }
+            });
+          }
+        }
+
+        page.querySelector("#btnUploadVideo").addEventListener("click", function () {
+          videoFileInput.click();
+        });
+
+        videoFileInput.addEventListener("change", function () {
+          if (this.files && this.files[0]) uploadVideo(this.files[0]);
+        });
+
+        var btnClearVideo = page.querySelector("#btnClearVideo");
+        if (btnClearVideo) {
+          btnClearVideo.addEventListener("click", function (e) {
+            e.stopPropagation();
+            page.querySelector("#editVideoUrl").value = "";
+            page.querySelector("#editVideoFile").value = "";
+            updateVideoPreview("");
+          });
+        }
+
+        var btnPlayVideo = page.querySelector("#btnPlayVideo");
+        if (btnPlayVideo) {
+          btnPlayVideo.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var url = page.querySelector("#editVideoUrl").value.trim();
+            var name = page.querySelector("#editStudioName").value.trim() || "Studio Trailer";
+            if (url) openVideoLightbox(name, url);
+          });
+        }
+
+        // Save Studio from Modal
+        page.querySelector("#btnSaveEditStudio").addEventListener("click", function () {
+          var name = page.querySelector("#editStudioName").value.trim();
+          if (!name) {
+            Dashboard.alert("Studio Name is required.");
+            return;
+          }
+
+          var aliases = page.querySelector("#editStudioAliases").value
+            .split(",")
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+
+          var logoUrl = page.querySelector("#editLogoUrl").value.trim();
+          var videoUrl = page.querySelector("#editVideoUrl").value.trim();
+          var isDefault = page.querySelector("#editStudioIsDefault").value === "1";
+          var id = page.querySelector("#editStudioId").value || name.toLowerCase().replace(/[^a-z0-9_-]/g, "-");
+
+          var studioObj = {
+            Id: id,
+            Name: name,
+            Aliases: aliases,
+            LogoUrl: logoUrl,
+            VideoUrl: videoUrl,
+            IsEnabled: true,
+            IsDefault: isDefault,
+            Order: activeEditIndex >= 0 ? (activeEditIndex + 1) : (StudioHubsEnhancedConfigurationPage.studios.length + 1)
+          };
+
+          var targetIndex = -1;
+          if (activeEditIndex >= 0) {
+            studioObj.IsEnabled = StudioHubsEnhancedConfigurationPage.studios[activeEditIndex].IsEnabled !== false;
+            StudioHubsEnhancedConfigurationPage.studios[activeEditIndex] = studioObj;
+            targetIndex = activeEditIndex;
+          } else if (activeAddPosition === "top") {
+            StudioHubsEnhancedConfigurationPage.studios.unshift(studioObj);
+            targetIndex = 0;
+          } else {
+            StudioHubsEnhancedConfigurationPage.studios.push(studioObj);
+            targetIndex = StudioHubsEnhancedConfigurationPage.studios.length - 1;
+          }
+
+          renderStudiosManager();
+          closeEditModal();
+
+          if (targetIndex >= 0) {
+            var items = page.querySelectorAll(".studio-manager-item");
+            if (items && items[targetIndex]) {
+              try {
+                items[targetIndex].scrollIntoView({ behavior: "smooth", block: "nearest" });
+              } catch (e) { }
+            }
+          }
+        });
+
+        // Media Lightbox (Image & Video Preview)
+        var lightbox = page.querySelector("#mediaLightboxModal");
+        var lightboxImage = page.querySelector("#lightboxImage");
+        var lightboxVideo = page.querySelector("#lightboxVideo");
+        var lightboxTitle = page.querySelector("#mediaLightboxTitle");
+
+        function openImageLightbox(title, url) {
+          lightboxTitle.textContent = title;
+          lightboxVideo.pause();
+          lightboxVideo.src = "";
+          lightboxVideo.style.display = "none";
+
+          lightboxImage.src = resolveAssetUrl(url);
+          lightboxImage.style.display = "block";
+          lightbox.style.display = "flex";
+        }
+
+        function openVideoLightbox(title, url) {
+          lightboxTitle.textContent = title;
+          lightboxImage.style.display = "none";
+          lightboxImage.src = "";
+
+          var resolved = resolveAssetUrl(url);
+          lightboxVideo.src = resolved;
+          lightboxVideo.style.display = "block";
+          lightbox.style.display = "flex";
+          lightboxVideo.play().catch(function () { });
+        }
+
+        function closeLightbox() {
+          lightboxVideo.pause();
+          lightboxVideo.src = "";
+          lightbox.style.display = "none";
+        }
+
+        page.querySelector("#btnCloseLightbox").addEventListener("click", closeLightbox);
+        page.querySelector("#mediaLightboxBackdrop").addEventListener("click", closeLightbox);
+
+        // Escape key closes open modals
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" || ev.keyCode === 27) {
+            if (deleteModal && deleteModal.style.display !== "none") closeDeleteModal();
+            if (resetModal && resetModal.style.display !== "none") closeResetModal();
+            if (modal && modal.style.display !== "none") closeEditModal();
+            if (lightbox && lightbox.style.display !== "none") closeLightbox();
+          }
+        });
+
+      })();
+    </script>
+  </div>
+</body>
+
+</html>
