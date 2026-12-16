@@ -4,7 +4,7 @@
 
 This plugin is a fork and enhancement of the original [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs), rebuilt with a full Admin Dashboard configuration UI, custom studio uploads, themes, and multi-language support.
 
-![https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-StudioHubs/main/logo.png](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/main/logo.png)<img width="1916" height="994" alt="hoover" src="https://github.com/user-attachments/assets/1c7b5e7b-9aad-4a02-bf0e-94be35a2ad6a" />
+![https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-StudioHubs/main/logo.png](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/main/logo.png)
 
 
 <p align="center">
