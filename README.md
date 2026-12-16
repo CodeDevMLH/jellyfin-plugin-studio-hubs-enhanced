@@ -4,7 +4,8 @@
 
 This plugin is a fork and enhancement of the original [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs), rebuilt with a full Admin Dashboard configuration UI, custom studio uploads, themes, and multi-language support.
 
-![logo](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-StudioHubs/main/logo.png)
+![https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-StudioHubs/main/logo.png](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/main/logo.png)<img width="1916" height="994" alt="hoover" src="https://github.com/user-attachments/assets/1c7b5e7b-9aad-4a02-bf0e-94be35a2ad6a" />
+
 
 <p align="center">
   <a href="https://jellyfin.org"><img src="https://img.shields.io/badge/Jellyfin-10.11.x%20%7C%2012.x-00a4dc?logo=jellyfin&logoColor=white" alt="Jellyfin" /></a>
@@ -20,11 +21,9 @@ This plugin is a fork and enhancement of the original [StudioHubs by MFerretti27
   - [Table of Contents](#table-of-contents)
   - [Overview](#overview)
   - [Features](#features)
-    - [New Features \& Enhancements](#new-features--enhancements)
+    - [Features \& Enhancements](#features--enhancements)
     - [Core Features](#core-features)
   - [Installation](#installation)
-    - [Method 1: Plugin Repository (Recommended)](#method-1-plugin-repository-recommended)
-    - [Method 2: Manual Installation](#method-2-manual-installation)
   - [Client Compatibility](#client-compatibility)
   - [Configuration](#configuration)
     - [General \& Placement](#general--placement)
@@ -42,18 +41,20 @@ This plugin is a fork and enhancement of the original [StudioHubs by MFerretti27
 ---
 
 ## Overview
-![demo](PLACEHOLDER)
+![demo](https://github.com/user-attachments/assets/fb68a9b5-ddde-40d7-be8a-a1e3ffe80e76)
+
 
 Expand to get more impressions:
 
 <details>
 <summary>Desktop Layout</summary>
 
-<img alt="Studio Hubs Home Screen" src="PLACEHOLDER" />
-Studio Hubs row on the Jellyfin Home screen with hover trailer preview
+<img width="1915" height="990" alt="large_desktop" src="https://github.com/user-attachments/assets/0a06821d-4290-4c27-a855-3d1acb0c051b" />
+Studio Hubs row on the Jellyfin Home screen
+
 <br><br><br>
 
-<img alt="Studio Catalog Modal" src="PLACEHOLDER" />
+<img width="1917" height="998" alt="modal" src="https://github.com/user-attachments/assets/23b3ef7c-2cbf-443c-9202-5f5e0d1af4d7" />
 In-App Studio Catalog Popup Modal showing Movies and TV Shows
 <br><br><br>
 </details>
@@ -63,7 +64,8 @@ In-App Studio Catalog Popup Modal showing Movies and TV Shows
 
 | **Mobile View** | **Mobile View** |
 |:---:|:---:|
-| ![Mobile View Small Size](PLACEHOLDER) | ![Mobile View Large Size](PLACEHOLDER) |
+| ![Mobile View Small Size](https://github.com/user-attachments/assets/0b25d543-ad88-4e1a-99e3-f6d4479a9b9e) | ![Mobile View Large Size](https://github.com/user-attachments/assets/6595f6e9-6f23-4dbc-a900-abd8fbe57b0a) |
+| ![Mobile Modal](https://github.com/user-attachments/assets/716db9a0-4be2-4b18-a8be-167f6641a521) | ![]() |
 
 </details>
 
@@ -71,7 +73,7 @@ In-App Studio Catalog Popup Modal showing Movies and TV Shows
 <summary>Themes</summary>
 
 **Themes Preview**
-![Themes Preview](PLACEHOLDER)
+![Themes Preview](https://github.com/user-attachments/assets/c2da013e-1ced-439d-9af5-f3d2647c0acb)
 
 </details>
 
