@@ -12,9 +12,9 @@
         "version": "1.0.1.0",
         "changelog": "- fix: Correct GitHub repository URL on the configuration page Help button",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/releases/download/v1.0.0.0/Jellyfin.Plugin.StudioHubsEnhanced_v1.0.0.0.zip",
-        "checksum": "c10ac3314f699a54a215140167ea743e",
-        "timestamp": "2026-12-16T23:24:27Z"
+        "sourceUrl": "https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/releases/download/v1.0.1.0/Jellyfin.Plugin.StudioHubsEnhanced_v1.0.1.0.zip",
+        "checksum": "25c718b8a1440ab7f3a9c6d41c17b1c5",
+        "timestamp": "2026-12-17T00:14:38Z"
       },
       {
         "version": "1.0.0.0",
